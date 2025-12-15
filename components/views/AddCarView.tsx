@@ -301,7 +301,7 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
                                         name="transmission"
                                         value={formData.transmission}
                                         onChange={handleInputChange}
-                                        options={["Automatic", "Dual-clutch", "Sequential", "5-speed manual (3 pedals)", "6-speed manual (3 pedals)", "7-speed manual (3 pedals)", "Other"]}
+                                        options={["Automatic", "Dual-clutch", "Sequential", "5-speed manual", "6-speed manual", "7-speed manual", "Other"]}
                                     />
                                 </InputGroup>
                                 <InputGroup label="Drivetrain" icon={CarIcon}>

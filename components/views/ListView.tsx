@@ -4,6 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import { Plus, Gauge, Settings, ChevronRight, Car as CarIcon, User, ChevronDown, QrCode } from 'lucide-react';
 
+import { DecalModal } from '@/components/decal/DecalModal';
+
 interface Car {
     id: number;
     make: string;
@@ -14,11 +16,26 @@ interface Car {
     mileage: string;
     transmission: string;
     images: Array<{ url: string; type: string }>;
+    activeDecal?: string;
 }
 
 export const ListView = ({ cars }: { cars: Car[] }) => {
+    const [showDecalModal, setShowDecalModal] = React.useState(false);
+    const [selectedDecal, setSelectedDecal] = React.useState<string | undefined>(undefined);
+
+    const handleQrClick = (e: React.MouseEvent, decal: string | undefined) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setSelectedDecal(decal);
+        setShowDecalModal(true);
+    };
+
     return (
         <div className="bg-black min-h-screen">
+            {showDecalModal && (
+                <DecalModal type={selectedDecal || 'none'} onClose={() => setShowDecalModal(false)} />
+            )}
+
             {/* White Hero Header */}
             <div className="bg-white text-black p-6 md:p-8 lg:p-12 pb-16">
                 <div className="flex justify-between items-start mb-12">
@@ -113,6 +130,14 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
                                     </div>
                                 )}
 
+                                {/* QR Code Button Overlay */}
+                                <button
+                                    onClick={(e) => handleQrClick(e, car.activeDecal)}
+                                    className="absolute top-4 right-4 z-30 p-2 bg-black/40 backdrop-blur-md rounded-xl text-white hover:bg-white hover:text-black transition-all hover:scale-110 shadow-lg border border-white/10 group/qr"
+                                >
+                                    <QrCode size={24} />
+                                </button>
+
                                 {/* Bottom Gradient Overlay */}
                                 <div className="absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />
 
@@ -128,7 +153,7 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
                                     <div className="flex items-center justify-between border-t border-white/20 pt-4 text-xs font-bold text-zinc-300 uppercase tracking-wider">
                                         <div className="flex gap-4">
                                             <span className="flex items-center gap-1"><Gauge size={14} className="text-white" /> {car.mileage} MI</span>
-                                            <span className="flex items-center gap-1"><Settings size={14} className="text-white" /> {car.transmission?.toUpperCase() || 'AUTO'}</span>
+                                            <span className="flex items-center gap-1"><Settings size={14} className="text-white" /> {car.transmission?.replace(/\s*\(\d+\s*pedals\)/i, '').toUpperCase() || 'AUTO'}</span>
                                         </div>
                                         <div className="flex items-center gap-1 text-white group-hover:translate-x-1 transition-transform">
                                             VIEW DETAILS <ChevronRight size={14} />
