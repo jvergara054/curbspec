@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[16785,["/_next/static/chunks/778b9f693081e2f8.js"],"AddCarView"]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"E0g5DbNTpWmaJkYLfVS7X","rsc":["$","$1","c",{"children":[["$","$L2",null,{"initialData":{"id":1,"year":"2023","make":"Porsche","model":"911","trim":"GT3 RS","price":"325000","mileage":"1,200","location":"Los Angeles, CA","colorExt":"Ice Grey Metallic","colorInt":"Black/Red","drivetrain":"RWD","transmission":"Dual-clutch","vin":"WPOZZZ99ZNS29384","titleStatus":"Clean","details":"Track ready, carbon ceramic brakes, weissach package. Pristine condition.","urls":"https://autotrader.com","url_carfax":"https://carfax.com/example","contactEmail":"seller@example.com","images":[{"url":"https://uploads.builtforbackroads.com/uploads/2025/12/2025.12.13-PORSCHE-981-CAYMAN-S-2014_1.jpg","type":"image"},{"url":"https://images.unsplash.com/photo-1503376763036-066120622c74?auto=format&fit=crop&q=80&w=1000","type":"image"}],"activeDecal":"holo","ownedDecals":[{"design":"holo","quantity":1}]}}],[["$","script","script-0",{"src":"/_next/static/chunks/778b9f693081e2f8.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { User, MapPin, Package, ShieldCheck, ChevronLeft, Save, QrCode, Car } from 'lucide-react';
+import { User, MapPin, Package, ShieldCheck, ChevronLeft, Save, QrCode as QrIcon, Car } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import QRCode from 'react-qr-code';
 
 interface ProfileData {
     name: string;
@@ -98,6 +99,22 @@ export const ProfileView = ({ initialProfile, orders, activeListingsCount }: Pro
                                 <div className="text-left">
                                     <p className="text-xs text-zinc-500 font-bold uppercase">Total Orders</p>
                                     <p className="text-xl font-black italic">{orders.length}</p>
+                                </div>
+                            </div>
+
+                            {/* Your CurbSpec QR Code */}
+                            <div className="bg-white text-black border border-zinc-200 rounded-2xl px-4 py-2 flex items-center gap-3 shadow-lg">
+                                <div className="h-10 w-10">
+                                    <QRCode
+                                        size={256}
+                                        style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                        value="https://curbspec.com/profile"
+                                        viewBox={`0 0 256 256`}
+                                    />
+                                </div>
+                                <div className="text-left">
+                                    <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest leading-none mb-1">Your</p>
+                                    <p className="text-sm font-black uppercase tracking-tighter leading-none">CurbSpec</p>
                                 </div>
                             </div>
                         </div>
@@ -221,7 +238,7 @@ export const ProfileView = ({ initialProfile, orders, activeListingsCount }: Pro
                                             </div>
                                             {!isExpired && (
                                                 <button className="p-2 hover:bg-zinc-800 rounded-lg transition-colors text-zinc-400 hover:text-white">
-                                                    <QrCode size={16} />
+                                                    <QrIcon size={16} />
                                                 </button>
                                             )}
                                         </div>

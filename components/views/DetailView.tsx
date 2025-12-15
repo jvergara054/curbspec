@@ -12,6 +12,7 @@ import { DecalVisuals, DecalNames } from '@/components/decal/DecalVisuals';
 import { DecalModal } from '@/components/decal/DecalModal';
 import { GalleryModal } from '@/components/gallery/GalleryModal';
 import { deleteCar, updateCar } from '@/lib/api';
+import QRCode from 'react-qr-code';
 
 const apiKey = "";
 
@@ -145,10 +146,52 @@ export const DetailView = ({ car }: { car: any }) => {
                 />
             )}
 
-            {/* Site Header */}
-            <div className="bg-white text-black p-6 md:p-8 lg:px-12 flex justify-between items-start sticky top-0 z-50 shadow-sm">
-                <div className="flex flex-col gap-1">
-                    <h1 className="text-2xl md:text-3xl font-black tracking-tighter">CSPEC_</h1>
+            {/* Site Header - Styled like Home Screen */}
+            <div className="bg-white text-black p-6 md:p-8 lg:p-12 pb-12 md:pb-16 z-50 relative">
+                <div className="flex justify-between items-center mb-12">
+                    <div>
+                        <h1 className="text-2xl md:text-3xl font-black tracking-tighter">CSPEC_</h1>
+                    </div>
+
+                    <div className="flex gap-4 items-center">
+                        <button
+                            onClick={handleShare}
+                            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-100 transition-colors"
+                        >
+                            <Share2 size={20} />
+                        </button>
+
+                        {isOwnerMode && (
+                            <div className="relative">
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
+                                    className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-100 transition-colors"
+                                >
+                                    <MoreHorizontal size={24} />
+                                </button>
+
+                                {showMenu && (
+                                    <div className="absolute top-12 right-0 w-48 bg-white border border-zinc-200 rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
+                                        <button onClick={handleEdit} className="w-full flex items-center gap-3 px-4 py-3 text-black hover:bg-zinc-50 transition-colors">
+                                            <Edit2 size={16} /> Edit Listing
+                                        </button>
+                                        <div className="h-px bg-zinc-100" />
+                                        <button onClick={handleDelete} className="w-full flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-zinc-50 transition-colors">
+                                            <Trash2 size={16} /> Delete
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        <button onClick={() => router.push('/profile')} className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:bg-zinc-800 transition-colors">
+                            <User size={20} />
+                        </button>
+                    </div>
+                </div>
+
+                {/* Back Button - Absolute on Desktop to prevent layout shift */}
+                <div className="mb-6 md:absolute md:top-[88px] md:left-8 lg:left-12 md:mb-0">
                     <button
                         onClick={() => router.push('/')}
                         className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-black transition-colors"
@@ -157,40 +200,44 @@ export const DetailView = ({ car }: { car: any }) => {
                     </button>
                 </div>
 
-                <div className="flex gap-4 items-center">
-                    <button
-                        onClick={handleShare}
-                        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-100 transition-colors"
-                    >
-                        <Share2 size={20} />
-                    </button>
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-16">
+                    <div className="w-full text-left md:w-auto mt-6 md:mt-0">
+                        <h2 className="text-[12vw] md:text-8xl lg:text-9xl font-black leading-[0.9] tracking-tighter mb-8 md:mb-12 uppercase">
+                            {car.year} {car.make}<br />
+                            <span className="text-zinc-600 relative inline-block">
+                                {car.model}
+                                <span className="absolute -bottom-3 md:-bottom-5 left-0 w-[4ch] h-[6px] md:h-[10px] bg-zinc-200" />
+                            </span>
+                        </h2>
+                        <p className="text-xl md:text-2xl font-black tracking-widest uppercase text-zinc-400">{car.trim}</p>
+                    </div>
 
-                    {isOwnerMode && (
-                        <div className="relative">
-                            <button
-                                onClick={(e) => { e.stopPropagation(); setShowMenu(!showMenu); }}
-                                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-100 transition-colors"
-                            >
-                                <MoreHorizontal size={24} />
-                            </button>
-
-                            {showMenu && (
-                                <div className="absolute top-12 right-0 w-48 bg-white border border-zinc-200 rounded-xl shadow-xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
-                                    <button onClick={handleEdit} className="w-full flex items-center gap-3 px-4 py-3 text-black hover:bg-zinc-50 transition-colors">
-                                        <Edit2 size={16} /> Edit Listing
-                                    </button>
-                                    <div className="h-px bg-zinc-100" />
-                                    <button onClick={handleDelete} className="w-full flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-zinc-50 transition-colors">
-                                        <Trash2 size={16} /> Delete
-                                    </button>
+                    {car.activeDecal && car.activeDecal !== 'none' && (
+                        <div className={`p-6 rounded-3xl flex gap-10 items-center shadow-2xl w-full md:w-[450px] md:h-[194px] justify-between border ${car.activeDecal === 'holo' ? 'bg-gradient-to-br from-cyan-300 via-purple-300 to-yellow-200 text-black border-white/50' :
+                            car.activeDecal === 'tag' ? 'bg-black text-white border-zinc-800' :
+                                car.activeDecal === 'pill-cyber' ? 'bg-zinc-900 text-cyan-400 border-cyan-500/50' :
+                                    car.activeDecal === 'pill-retro' ? 'bg-[#e0e0e0] text-black border-zinc-400' :
+                                        'bg-black text-white border-zinc-800'
+                            }`}>
+                            <div className="flex flex-col justify-between h-full">
+                                <div>
+                                    <p className="text-xs opacity-70 font-bold uppercase mb-0.5 tracking-wider">YOUR LISTING</p>
+                                    <p className="text-base font-bold leading-tight opacity-90">Scan to View</p>
                                 </div>
-                            )}
+                                <h3 className="text-3xl font-black uppercase leading-none mt-3 tracking-tighter">
+                                    {car.year}<br />{car.make}
+                                </h3>
+                            </div>
+                            <div className="bg-white p-3 rounded-xl shrink-0">
+                                <QRCode
+                                    size={90}
+                                    style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                    value={`https://curbspec.com/cars/${car.id}`}
+                                    viewBox={`0 0 256 256`}
+                                />
+                            </div>
                         </div>
                     )}
-
-                    <button onClick={() => router.push('/profile')} className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:bg-zinc-800 transition-colors">
-                        <User size={20} />
-                    </button>
                 </div>
             </div>
 
@@ -235,11 +282,6 @@ export const DetailView = ({ car }: { car: any }) => {
                                     ))}
                                 </div>
                             )}
-
-                            <h1 className="text-5xl font-sans font-normal text-white leading-[0.9] tracking-tight mb-2 md:hidden">
-                                {car.year} {car.make}<br />
-                                <span className="font-bold border-b-4 border-white pb-1">{car.model} {car.trim}</span>
-                            </h1>
                         </div>
 
                         {car.images.length > 1 && (
@@ -266,10 +308,6 @@ export const DetailView = ({ car }: { car: any }) => {
                                 </Button>
                             </div>
                         )}
-                        <h1 className="text-5xl font-sans font-normal text-white leading-[0.9] tracking-tight">
-                            {car.year} {car.make}<br />
-                            <span className="font-bold border-b-4 border-white pb-1">{car.model} {car.trim}</span>
-                        </h1>
                     </div>
 
                     {car.activeDecal && car.activeDecal !== 'none' && (

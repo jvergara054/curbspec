@@ -1,7 +1,7 @@
 import { getProfile, getCars, getOrders } from '@/lib/db';
 import { ProfileView } from '@/components/views/ProfileView';
 
-export const dynamic = 'force-dynamic';
+
 
 export default async function ProfilePage() {
     const profile = await getProfile();

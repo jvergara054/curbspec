@@ -1,40 +1,33 @@
 import { NextResponse } from 'next/server';
+import fs from 'fs';
 import path from 'path';
-import fs from 'fs/promises';
 
-const dataFilePath = path.join(process.cwd(), 'data', 'cars.json');
+const dataPath = path.join(process.cwd(), 'data', 'cars.json');
 
-async function getCars() {
+const getCars = () => {
     try {
-        const data = await fs.readFile(dataFilePath, 'utf8');
-        return JSON.parse(data);
-    } catch (error) {
+        if (!fs.existsSync(dataPath)) return [];
+        const fileContents = fs.readFileSync(dataPath, 'utf8');
+        return JSON.parse(fileContents);
+    } catch (e) {
         return [];
     }
-}
-
-async function saveCars(cars: any[]) {
-    await fs.writeFile(dataFilePath, JSON.stringify(cars, null, 2));
-}
+};
 
 export async function GET() {
-    try {
-        const cars = await getCars();
-        return NextResponse.json(cars);
-    } catch (error) {
-        return NextResponse.json({ error: 'Failed to load cars' }, { status: 500 });
-    }
+    const cars = getCars();
+    return NextResponse.json(cars);
 }
 
 export async function POST(request: Request) {
-    try {
-        const newCar = await request.json();
-        const cars = await getCars();
-        const carWithId = { ...newCar, id: Date.now() };
-        cars.unshift(carWithId);
-        await saveCars(cars);
-        return NextResponse.json(carWithId);
-    } catch (error) {
-        return NextResponse.json({ error: 'Failed to save car' }, { status: 500 });
-    }
+    const cars = getCars();
+    const body = await request.json();
+
+    const newId = Date.now();
+    const newCar = { ...body, id: newId };
+
+    cars.push(newCar);
+    fs.writeFileSync(dataPath, JSON.stringify(cars, null, 2));
+
+    return NextResponse.json(newCar);
 }

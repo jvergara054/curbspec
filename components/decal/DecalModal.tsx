@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, ChevronRight, QrCode, Ban, Info, Zap, Globe, Rotate3d } from 'lucide-react';
+import { X, ChevronRight, Ban, Info, Zap, Globe, Rotate3d } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import QRCode from 'react-qr-code';
 
 interface DecalModalProps {
     type: string;
     onClose: () => void;
+    qrValue?: string;
 }
 
-export const DecalModal = ({ type, onClose }: DecalModalProps) => {
+export const DecalModal = ({ type, onClose, qrValue = "https://curbspec.com" }: DecalModalProps) => {
     // Interaction State
     const [rotate, setRotate] = useState({ x: 0, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
@@ -55,8 +57,17 @@ export const DecalModal = ({ type, onClose }: DecalModalProps) => {
                                 <div className="text-black/60 text-[10px] font-mono leading-tight">
                                     GATE: 2<br />ROW: 11
                                 </div>
-                                <div className="h-20 w-20 bg-black/10 rounded-lg flex items-center justify-center">
-                                    <QrCode size={40} className="text-black/60" />
+                                <div className="h-20 w-20 bg-transparent flex items-center justify-center p-2 rounded-lg bg-black/5">
+                                    <div style={{ height: "auto", margin: "0 auto", maxWidth: 64, width: "100%" }}>
+                                        <QRCode
+                                            size={256}
+                                            style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                            value={qrValue}
+                                            viewBox={`0 0 256 256`}
+                                            bgColor="transparent"
+                                            fgColor="rgba(0,0,0,0.6)"
+                                        />
+                                    </div>
                                 </div>
                                 <div className="text-black/60 text-[10px] font-mono leading-tight text-right">
                                     JUL 30<br />11:00
@@ -71,8 +82,13 @@ export const DecalModal = ({ type, onClose }: DecalModalProps) => {
                         <div className="text-white"><Info size={32} /></div>
                         <div className="text-white text-3xl font-mono rotate-90 whitespace-nowrap tracking-[0.2em] flex-1 flex items-center justify-center">0058</div>
                         <div className="text-white text-[10px] uppercase tracking-widest mb-4 text-center">Scan to<br />See Manual</div>
-                        <div className="w-20 h-20 bg-white p-2 rounded-xl">
-                            <QrCode size="100%" className="text-black" />
+                        <div className="w-20 h-20 bg-white p-2 rounded-xl flex items-center justify-center">
+                            <QRCode
+                                size={256}
+                                style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                value={qrValue}
+                                viewBox={`0 0 256 256`}
+                            />
                         </div>
                     </div>
                 );
@@ -82,8 +98,13 @@ export const DecalModal = ({ type, onClose }: DecalModalProps) => {
                         <div className="absolute inset-2 border border-white/20 rounded-full pointer-events-none"></div>
                         <Zap size={48} className="text-white" />
                         <div className="text-3xl font-black text-white tracking-widest uppercase italic">Dominate<br /><span className="text-sm tracking-normal font-normal text-zinc-400">Your Destiny</span></div>
-                        <div className="w-24 h-24 bg-white flex items-center justify-center rounded-2xl">
-                            <QrCode size={64} className="text-black" />
+                        <div className="w-24 h-24 bg-white flex items-center justify-center rounded-2xl p-2">
+                            <QRCode
+                                size={256}
+                                style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                value={qrValue}
+                                viewBox={`0 0 256 256`}
+                            />
                         </div>
                     </div>
                 );
@@ -96,8 +117,13 @@ export const DecalModal = ({ type, onClose }: DecalModalProps) => {
                         <div className="text-xl font-black text-black tracking-tighter uppercase text-center leading-none">
                             Growcase<br />Simplexity<br />Service
                         </div>
-                        <div className="w-24 h-24 border-2 border-black flex items-center justify-center rounded-lg bg-white">
-                            <QrCode size={64} className="text-black" />
+                        <div className="w-24 h-24 border-2 border-black flex items-center justify-center rounded-lg bg-white p-2">
+                            <QRCode
+                                size={256}
+                                style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                value={qrValue}
+                                viewBox={`0 0 256 256`}
+                            />
                         </div>
                     </div>
                 );

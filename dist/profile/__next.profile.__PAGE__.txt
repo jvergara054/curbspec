@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[53888,["/_next/static/chunks/bd36424e0290ae76.js"],"ProfileView"]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"E0g5DbNTpWmaJkYLfVS7X","rsc":["$","$1","c",{"children":[["$","$L2",null,{"initialProfile":{"name":"Jonathan Vergara","username":"jonathan","address":"1234 Drive Lane, Los Angeles, CA 90001"},"orders":[{"id":"ord_12345","item":"CurbSpec Holographic Decal","quantity":2,"date":"2025-12-10","qrCode":"https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CurbSpec-ORD-12345","listingName":"2023 Porsche 911 GT3 RS"},{"id":"ord_67890","item":"Standard White Decal","quantity":1,"date":"2025-10-01","qrCode":"https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=CurbSpec-ORD-67890","listingName":"2018 BMW M3"}],"activeListingsCount":3}],[["$","script","script-0",{"src":"/_next/static/chunks/bd36424e0290ae76.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

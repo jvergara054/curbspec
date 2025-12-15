@@ -24,6 +24,16 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
     const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
 
     // Form State
+    // Parse URLs if editing
+    const parsedUrls = initialData?.urls ? {
+        url_edmunds: initialData.urls.split(',').find((u: string) => u.includes('edmunds.com'))?.trim() || '',
+        url_carscom: initialData.urls.split(',').find((u: string) => u.includes('cars.com'))?.trim() || '',
+        url_autotrader: initialData.urls.split(',').find((u: string) => u.includes('autotrader.com'))?.trim() || '',
+        url_cargurus: initialData.urls.split(',').find((u: string) => u.includes('cargurus.com'))?.trim() || '',
+        url_other: initialData.urls.split(',').find((u: string) => !u.includes('edmunds.com') && !u.includes('cars.com') && !u.includes('autotrader.com') && !u.includes('cargurus.com'))?.trim() || '',
+    } : {};
+
+    // Form State
     const initialFormState = {
         year: '', make: '', model: '', trim: '',
         colorInt: '', colorExt: '',
@@ -49,7 +59,8 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
         orderDecalQuantity: 1,
         shippingName: '', shippingStreet: '', shippingCity: '', shippingState: '', shippingZip: '',
         paymentCard: '', paymentExp: '', paymentCvc: '',
-        ...initialData
+        ...initialData,
+        ...parsedUrls
     };
 
     const [formData, setFormData] = useState(initialFormState);
@@ -66,11 +77,23 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
     const handleMediaUpload = (e: any) => {
         if (e.target.files) {
             const filesArray = Array.from(e.target.files);
-            const newMedia = filesArray.map((file: any) => ({
-                url: URL.createObjectURL(file), // Note: This will not persist across reloads properly without storage
-                type: file.type.startsWith('video/') ? 'video' : 'image'
-            }));
-            setFormData((prev: any) => ({ ...prev, images: [...prev.images, ...newMedia] }));
+
+            const fileReaders = filesArray.map((file: any) => {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        resolve({
+                            url: e.target?.result as string,
+                            type: file.type.startsWith('video/') ? 'video' : 'image'
+                        });
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            Promise.all(fileReaders).then((newMedia: any) => {
+                setFormData((prev: any) => ({ ...prev, images: [...prev.images, ...newMedia] }));
+            });
         }
     };
 
@@ -252,9 +275,9 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
                                                 {item.type === 'video' ? <Video size={12} className="text-white" /> : <ImageIcon size={12} className="text-white" />}
                                             </div>
                                             {idx === 0 ? <div className="absolute bottom-0 left-0 right-0 bg-white text-black text-[10px] font-black uppercase text-center py-1">Cover</div> : (
-                                                <button type="button" onClick={() => setCoverMedia(idx)} className="absolute bottom-1 left-1 bg-black/50 p-1.5 rounded-full backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white hover:text-black text-white"><Star size={14} /></button>
+                                                <button type="button" onClick={() => setCoverMedia(idx)} className="absolute bottom-1 left-1 bg-black/60 p-1.5 rounded-full backdrop-blur-sm text-white hover:bg-white hover:text-black"><Star size={14} /></button>
                                             )}
-                                            <button type="button" onClick={() => removeMedia(idx)} className="absolute top-1 right-1 p-1 bg-black/50 text-white rounded-full opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500"><X size={14} /></button>
+                                            <button type="button" onClick={() => removeMedia(idx)} className="absolute top-1 right-1 p-1.5 bg-black/60 text-white rounded-full hover:bg-red-500"><X size={14} /></button>
                                         </div>
                                     ))}
                                     <label className="aspect-square rounded-[6px] bg-zinc-900 border-2 border-dashed border-zinc-700 hover:border-white hover:bg-zinc-800 flex flex-col items-center justify-center cursor-pointer transition-all group">
@@ -364,6 +387,18 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
                                         onChange={handleInputChange}
                                     />
                                 </InputGroup>
+
+                                <h3 className="text-xl font-bold uppercase tracking-wider text-white mb-6 border-b border-zinc-800 pb-2 mt-8">External Links</h3>
+                                <InputGroup label="Carfax Report URL" icon={ExternalLink}>
+                                    <StyledInput name="url_carfax" placeholder="https://www.carfax.com/..." value={formData.url_carfax || ''} onChange={handleInputChange} />
+                                </InputGroup>
+                                <div className="space-y-4 pt-2">
+                                    <InputGroup label="Edmunds Listing"> <StyledInput name="url_edmunds" placeholder="https://www.edmunds.com/..." value={formData.url_edmunds || ''} onChange={handleInputChange} /> </InputGroup>
+                                    <InputGroup label="Cars.com Listing"> <StyledInput name="url_carscom" placeholder="https://www.cars.com/..." value={formData.url_carscom || ''} onChange={handleInputChange} /> </InputGroup>
+                                    <InputGroup label="Autotrader Listing"> <StyledInput name="url_autotrader" placeholder="https://www.autotrader.com/..." value={formData.url_autotrader || ''} onChange={handleInputChange} /> </InputGroup>
+                                    <InputGroup label="CarGurus Listing"> <StyledInput name="url_cargurus" placeholder="https://www.cargurus.com/..." value={formData.url_cargurus || ''} onChange={handleInputChange} /> </InputGroup>
+                                    <InputGroup label="Other Link"> <StyledInput name="url_other" placeholder="https://..." value={formData.url_other || ''} onChange={handleInputChange} /> </InputGroup>
+                                </div>
                             </section>
                         </div>
                     </div>
