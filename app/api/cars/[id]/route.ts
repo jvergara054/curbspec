@@ -23,7 +23,7 @@ export async function PUT(request: Request, props: { params: Promise<{ id: strin
     const index = cars.findIndex((c: any) => c.id === carId);
     if (index === -1) return NextResponse.json({ error: 'Car not found' }, { status: 404 });
 
-    const updatedCar = { ...body, id: carId };
+    const updatedCar = { ...cars[index], ...body, id: carId };
     cars[index] = updatedCar;
 
     fs.writeFileSync(dataPath, JSON.stringify(cars, null, 2));

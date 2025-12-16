@@ -17,5 +17,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
 
     if (!car) notFound();
 
-    return <DetailView car={car} />;
+    const otherCars = cars.filter((c: any) => c.id !== id);
+
+    return <DetailView car={car} moreCars={otherCars} />;
 }

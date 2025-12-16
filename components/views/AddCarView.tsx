@@ -457,7 +457,7 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
                                 ) : (
                                     <div className="bg-zinc-900/50 p-4 rounded text-center border-2 border-dashed border-zinc-800"><p className="text-zinc-500 text-sm">No decals ordered yet.</p></div>
                                 )}
-                                <Button onClick={() => setShowOrderForm(true)} variant="outline" className="w-full">
+                                <Button onClick={() => router.push(`/cars/${initialData?.id}/decals`)} variant="outline" className="w-full">
                                     {formData.ownedDecals && formData.ownedDecals.length > 0 ? `Order More ($${decalPrice})` : `Order Decal ($${decalPrice})`}
                                 </Button>
                             </section>
@@ -528,18 +528,25 @@ export const AddCarView = ({ initialData }: { initialData?: any }) => {
                 )}
 
                 {/* Footer/Buttons */}
-                <div className="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black via-black to-transparent z-50">
-                    <div className="max-w-xl mx-auto w-full">
+                <div className="mt-12 pt-8 border-t border-zinc-800 bg-black">
+                    <div className="max-w-2xl mx-auto w-full">
                         {!isEditing ? (
                             step === 1 ? (
-                                <Button onClick={goNext} className="w-full">Next: Select Decal <ChevronRight size={20} /></Button>
+                                <div className="flex gap-4">
+                                    <Button type="button" onClick={() => router.push('/')} variant="outline" className="flex-1">Cancel</Button>
+                                    <Button onClick={goNext} className="flex-[2]">Next: Select Decal <ChevronRight size={20} /></Button>
+                                </div>
                             ) : (
-                                <Button type="submit" className="w-full">{hasOrder ? `List & Order ($${totalPrice})` : 'Save Listing'} <CheckCircle2 size={20} /></Button>
+                                <div className="flex gap-4">
+                                    <Button type="button" onClick={() => setStep(1)} variant="outline" className="flex-1">Back</Button>
+                                    <Button type="submit" className="flex-[2]">{hasOrder ? `List & Order ($${totalPrice})` : 'Save Listing'} <CheckCircle2 size={20} /></Button>
+                                </div>
                             )
                         ) : (
-                            <div className="flex gap-3">
-                                {showOrderForm && (<Button onClick={handleCancelOrder} variant="secondary" className="flex-1">Cancel Order</Button>)}
-                                <Button type="submit" className="flex-1">{showOrderForm ? `Save & Order ($${totalPrice})` : 'Save Changes'} <CheckCircle2 size={20} /></Button>
+                            <div className="flex gap-4">
+                                <Button type="button" onClick={() => router.back()} variant="outline" className="flex-1">Cancel</Button>
+                                {showOrderForm && (<Button type="button" onClick={handleCancelOrder} variant="secondary" className="flex-1">Discard Order</Button>)}
+                                <Button type="submit" className="flex-[2]">{showOrderForm ? `Save & Order ($${totalPrice})` : 'Save Changes'} <CheckCircle2 size={20} /></Button>
                             </div>
                         )}
                     </div>
