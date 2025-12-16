@@ -327,7 +327,9 @@ export const DetailView = ({ car, moreCars = [] }: { car: any, moreCars?: any[] 
                 <div className="bg-white text-black p-6 md:p-8 lg:p-12 pb-12 md:pb-16 z-50 relative">
                     <div className="flex justify-between items-center mb-12">
                         <div>
-                            <h1 className="text-2xl md:text-3xl font-black tracking-tighter">CSPEC_</h1>
+                            <Link href="/">
+                                <h1 className="text-2xl md:text-3xl font-black tracking-tighter cursor-pointer hover:opacity-70 transition-opacity">CSPEC_</h1>
+                            </Link>
                         </div>
 
                         <div className="flex gap-6 items-center">

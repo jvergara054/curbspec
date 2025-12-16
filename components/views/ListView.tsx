@@ -54,7 +54,7 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
             <div className="relative z-10 bg-black shadow-2xl mb-[100vh] md:h-screen md:flex md:flex-col">
 
                 {/* White Hero Header */}
-                <div className="bg-white text-black p-6 md:p-8 lg:p-12 pb-12 md:pb-16 flex flex-col">
+                <div className="bg-white text-black p-6 md:p-8 lg:p-12 pb-12 md:pb-16 flex flex-col min-h-[80vh] md:min-h-0">
                     <div className="flex justify-between items-start mb-12">
                         <h1 className="text-2xl md:text-3xl font-black tracking-tighter">CSPEC_</h1>
                         <div className="flex items-center gap-6">
@@ -66,7 +66,7 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
                         </div>
                     </div>
 
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-16">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-16 flex-1">
                         <div>
                             <h2 className="text-[13.5vw] md:text-8xl lg:text-[10rem] font-black leading-[0.75] tracking-tighter mb-4 whitespace-nowrap">
                                 CURBSPEC
@@ -139,13 +139,13 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
                         <div
                             ref={scrollRef}
                             onScroll={handleScroll}
-                            className="overflow-x-auto no-scrollbar w-full h-full snap-x snap-mandatory scroll-smooth"
+                            className="w-full h-full md:overflow-x-auto md:snap-x md:snap-mandatory md:scroll-smooth no-scrollbar"
                         >
-                            <div className="flex h-full">
+                            <div className="flex flex-col md:flex-row md:h-full">
                                 {cars.map((car, index) => (
                                     <div
                                         key={car.id}
-                                        className="flex-shrink-0 w-full md:w-auto md:h-full aspect-[3/4] md:aspect-[4/5] relative group overflow-hidden border-l border-white/10 bg-zinc-900 snap-center"
+                                        className="flex-shrink-0 w-full md:w-auto md:h-full aspect-[3/4] md:aspect-[4/5] relative group overflow-hidden border-t md:border-t-0 md:border-l border-white/10 bg-zinc-900 md:snap-center"
                                     >
                                         {/* Card Link Overlay */}
                                         <Link href={`/cars/${car.id}`} className="absolute inset-0 z-20">
@@ -203,7 +203,7 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
                                 ))}
 
                                 {/* Add New Listing Card */}
-                                <div className="flex-shrink-0 w-full md:w-auto md:h-full aspect-[3/4] md:aspect-[4/5] relative group overflow-hidden border-l border-white/10 bg-zinc-950 snap-center flex items-center justify-center cursor-pointer hover:bg-zinc-900 transition-colors">
+                                <div className="flex-shrink-0 w-full md:w-auto md:h-full aspect-[3/4] md:aspect-[4/5] relative group overflow-hidden border-t md:border-t-0 md:border-l border-white/10 bg-zinc-950 md:snap-center flex items-center justify-center cursor-pointer hover:bg-zinc-900 transition-colors">
                                     <Link href="/sell" className="absolute inset-0 z-20">
                                         <span className="sr-only">Add New Listing</span>
                                     </Link>
@@ -217,8 +217,8 @@ export const ListView = ({ cars }: { cars: Car[] }) => {
                             </div>
                         </div>
 
-                        {/* Active Slide Indicator (Mobile Only) */}
-                        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-30 md:hidden pointer-events-none">
+                        {/* Active Slide Indicator (Hidden) */}
+                        <div className="hidden">
                             {cars.map((_, idx) => (
                                 <div
                                     key={idx}

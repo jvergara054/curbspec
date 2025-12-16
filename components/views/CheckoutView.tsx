@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { ArrowLeft, CreditCard, Truck, CheckCircle2, ShieldCheck, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { InputGroup } from '@/components/ui/InputGroup';
@@ -98,9 +99,9 @@ export const CheckoutView = ({ car }: { car: any }) => {
         <div className="min-h-screen bg-black text-white pb-32">
             <div className="max-w-4xl mx-auto pt-8 px-4">
                 <div className="flex items-center gap-4 mb-8">
-                    <button onClick={() => router.back()} className="p-2 bg-zinc-800 rounded-full hover:bg-zinc-700">
+                    <Link href={`/cars/${car.id}`} className="p-2 bg-zinc-800 rounded-full hover:bg-zinc-700 inline-flex items-center justify-center">
                         <ArrowLeft size={24} className="text-white" />
-                    </button>
+                    </Link>
                     <h2 className="text-3xl font-black italic tracking-tighter uppercase">Secure Checkout</h2>
                 </div>
 
