@@ -41,5 +41,6 @@ yarn-error.log*
 next-env.d.ts
 /dist
 
-# large data files
-data/cars.json
+# large data files - keep full backup local only
+data/cars_full_backup.json
+
