@@ -8,7 +8,7 @@ interface GlobalFooterProps {
 
 export const GlobalFooter = ({ onMenuClick }: GlobalFooterProps) => {
     return (
-        <footer className="fixed bottom-0 inset-x-0 h-screen z-0 bg-[#ff2836] text-white p-6 md:p-12 flex flex-col justify-between">
+        <footer className="fixed bottom-0 inset-x-0 h-screen z-0 bg-[#ff2836] text-black p-6 md:p-12 flex flex-col justify-between">
             <div className="flex justify-between items-start">
                 <h3 className="text-2xl font-black tracking-tighter">CSPEC_</h3>
                 <div className="flex items-center gap-6">
@@ -32,11 +32,11 @@ export const GlobalFooter = ({ onMenuClick }: GlobalFooterProps) => {
 
                 <div className="mt-16 w-full max-w-md mx-auto">
                     <p className="text-lg font-serif italic mb-6 opacity-90">Keep in the loop. Be the first to know about new listings.</p>
-                    <div className="relative border-b-2 border-white/30 hover:border-white transition-colors">
+                    <div className="relative border-b-2 border-black/30 hover:border-black transition-colors">
                         <input
                             type="email"
                             placeholder="YOUR EMAIL"
-                            className="w-full bg-transparent py-3 text-xl font-bold uppercase placeholder:text-white/40 focus:outline-none"
+                            className="w-full bg-transparent py-3 text-xl font-bold uppercase placeholder:text-black/40 focus:outline-none"
                         />
                         <button className="absolute right-0 top-1/2 -translate-y-1/2 hover:translate-x-2 transition-transform">
                             <ArrowLeft className="rotate-180" size={24} />
